@@ -8,6 +8,7 @@ Read in this order: project [README](../README.md) → [CLAUDE.md](../CLAUDE.md)
 | [agentic-stack.md](agentic-stack.md) | Tools, models, how I work with agents, stack change log | Active | 2026-11-21 |
 | [architecture.md](architecture.md) | Module flow, `src/` layout | Draft | 2026-11-23 |
 | [specs/brief-format.md](specs/brief-format.md) | Brief output format (golden sample) | Draft | 2026-11-23 |
+| [HANDOFF.md](HANDOFF.md) | Start here in a new agent session | Active | 2026-12-13 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Branches, commits, PRs, session logs | Active | 2026-11-18 |
 | [decisions/001](decisions/001-no-cause-claims.md) | Report related issues, not causes | Accepted | 2026-11-16 |
 | [decisions/002](decisions/002-runtime-model-dingo-qwen.md) | Runtime model: Qwen 3.6 35B on dingo | Accepted | 2026-11-16 |
