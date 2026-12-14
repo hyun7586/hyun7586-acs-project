@@ -54,6 +54,7 @@ The user approves every design and plan a skill produces; ask before commit, pus
 
 ```bash
 uv venv -p 3.12 && uv pip install --python .venv/bin/python -e ".[dev]"   # install (unset VIRTUAL_ENV first)
+./briefing                                            # main screen (terminal only); works from any folder, ignores other venvs
 .venv/bin/pytest -q                                   # tests, no network
 .venv/bin/briefing collect --date 2026-12-11          # raw snapshot -> data/raw/
 .venv/bin/briefing run --date 2026-12-11 [--send]     # brief -> briefs/, --send to Telegram
@@ -88,3 +89,4 @@ Code is the source of truth for behaviour. If a doc disagrees with the code, fix
 | 2026-12-14 | Runtime model → local Ollama; schedule, issue ID rows | CLAUDE.md | ADR 005–007 |
 | 2026-12-14 | Skills (superpowers) section | CLAUDE.md | Rules for which skills to use and which to skip |
 | 2026-12-14 | Commands filled (S0 skeleton) | CLAUDE.md | #6 |
+| 2026-12-14 | Commands: `./briefing` main screen | CLAUDE.md | #23 |

@@ -1,6 +1,6 @@
 # CLI main screen (small version)
 
-**Status: Draft (waiting for approval).** New issue (to be created). Builds on [S0](s0-skeleton.md) and [ADR 004](../decisions/004-run-mode.md).
+**Status: Approved 2026-12-14, implemented.** Issue [#23](https://github.com/hyun7586/hyun7586-acs-project/issues/23). Builds on [S0](s0-skeleton.md) and [ADR 004](../decisions/004-run-mode.md).
 
 ## Why
 
@@ -62,6 +62,6 @@ Check (done when):
 - Launcher `./briefing`: resolves its own folder, runs `.venv/bin/python -m briefing "$@"`, prints "run: uv venv ... install" if `.venv` is missing. Chosen on 2026-12-14 over `.venv/bin/briefing`, activation and `uv run` (they break when another project's venv is active). Mac/Linux only.
 - `pipeline.py` is new so the commands and the screen share one code path.
 - Dependencies `rich` and `questionary` go in `pyproject.toml`; S0's "PyYAML only" was for the skeleton.
-- Banner is plain text (no image). Menu keys: arrows + Enter, `q` quits.
+- Banner is plain text (no image). Menu keys: arrows or a shortcut letter (r c v m q), then Enter; Ctrl-C quits.
 - No market open/closed line until the trading calendar exists.
 - Branch `feat/cli-main-screen`, one PR, issue created first (label `setup`, Sprint 2).

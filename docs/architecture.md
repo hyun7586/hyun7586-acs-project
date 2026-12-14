@@ -34,7 +34,10 @@ flowchart LR
 
 ```
 src/briefing/
-  cli.py        `briefing collect | run | check`
+  cli.py        `briefing collect | run | check`; no arguments + terminal -> main screen
+  pipeline.py   do_collect / do_run with a progress callback (shared by cli and tui)
+  tui.py        main screen: status panel, menu, live progress board (rich, questionary)
+  __main__.py   `python -m briefing`
   config.py     load config file + .env
   prices.py     G1: fetch prices, metrics, trend labels
   market.py     G2: market / sector / stock-specific split
@@ -45,6 +48,7 @@ src/briefing/
   store.py      raw snapshots (data/raw), brief files
   models.py     dataclasses passed between stages
   llm.py        local model access (S0: health check; G4: client)
+briefing           launcher at the repo root: runs .venv/bin/python -m briefing from any folder
 tests/
   fixtures/     small committed sample data (no network in tests)
 ```
