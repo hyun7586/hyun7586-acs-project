@@ -33,6 +33,23 @@ Goals G1–G6: [docs/goals.md](docs/goals.md). Stack: [docs/agentic-stack.md](do
 - ❌ Commit without the `Co-Authored-By` trailer when an agent wrote the change
 - ❌ Write or run session logs before the user says logging has started
 
+## Skills (superpowers)
+
+Project rules in this file and the user's instructions come before any skill. If a skill says otherwise, follow this file.
+
+| Use | Skill | Where |
+|---|---|---|
+| Settle open design questions, one at a time | `brainstorming` | Save the result in `docs/specs/`, not `docs/superpowers/` |
+| Break an issue into small steps with a check each | `writing-plans` | Save in `docs/plans/` |
+| G1 and G2 (pure calculations) | `test-driven-development` | Failing test is committed first |
+| Before every commit and PR | `verification-before-completion` | Run the check, show the output |
+| yfinance or any source returns wrong or empty data | `systematic-debugging` | Find the cause before fixing |
+| Before opening a PR (optional) | `requesting-code-review` | |
+
+Do not use: `finishing-a-development-branch` (the user merges, never the agent), `using-git-worktrees`, `dispatching-parallel-agents`, `subagent-driven-development` (one issue, one branch, in order). Do not use TDD for G6 (labelling and accuracy are not unit tests).
+
+The user approves every design and plan a skill produces; ask before commit, push and PR as usual. Record each skill used in the stack doc ([docs/agentic-stack.md](docs/agentic-stack.md)).
+
 ## Commands
 
 To be added with the project skeleton (S0, #6): install, run, test.
@@ -61,3 +78,4 @@ Code is the source of truth for behaviour. If a doc disagrees with the code, fix
 | 2026-11-21 | Goals and stack links point to docs/goals.md, docs/agentic-stack.md; ADR 004 accepted | CLAUDE.md | README split into docs |
 | 2026-11-23 | Test-fixture exception, config/secrets rule, Commands section, architecture + brief-format links | CLAUDE.md | Dev setup before S0 |
 | 2026-12-14 | Runtime model → local Ollama; schedule, issue ID rows | CLAUDE.md | ADR 005–007 |
+| 2026-12-14 | Skills (superpowers) section | CLAUDE.md | Rules for which skills to use and which to skip |

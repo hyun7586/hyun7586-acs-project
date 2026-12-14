@@ -18,9 +18,18 @@ Every tool and model is declared with its version. The stack may change; every c
 *   Each goal ends with a check script that must pass before the commit.
 *   Commits made with AI help carry a `Co-Authored-By` line, so the commit history is the AI-use log.
 
+### Skills used (superpowers)
+
+Policy and the list of allowed skills: [CLAUDE.md](../CLAUDE.md). Add a row each time a skill is used for real work.
+
+| Date | Skill | Used for | Result |
+| --- | --- | --- | --- |
+| — | — | No skill used yet (installed 2026-12-14) | — |
+
 ## Change log
 
 | Date | Change | Reason |
 | --- | --- | --- |
 | 2026-11-16 | Initial stack (pitch) | — |
 | 2026-12-14 | Runtime model: dingo Qwen 3.6 35B → local `qwen3.5:9b` + `gemma4:e4b` | Own choice, no shared GPU slots; 64k was a dingo setting ([ADR 006](decisions/006-runtime-model-local-ollama.md)) |
+| 2026-12-14 | Added skills usage table | Superpowers skills installed; usage is recorded for the AI-use declaration |
