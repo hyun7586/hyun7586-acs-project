@@ -11,13 +11,18 @@ def _call(host, path, body=None, timeout=120):
         return json.load(r)
 
 
+def installed(cfg):
+    """name -> digest of the models Ollama has (no model call). Raises OSError if unreachable."""
+    return {x["name"]: x["digest"] for x in _call(cfg["model"]["host"], "/api/tags", timeout=3)["models"]}
+
+
 def check(cfg):
     """For each configured model: installed?, digest, seconds for one tiny call."""
     m = cfg["model"]
-    installed = {x["name"]: x["digest"] for x in _call(m["host"], "/api/tags")["models"]}
+    installed_ = installed(cfg)
     rows = []
     for name in (m["main"], m["compare"]):
-        if name not in installed:
+        if name not in installed_:
             rows.append((name, "MISSING", "-", "-"))
             continue
         t = time.time()
@@ -32,5 +37,5 @@ def check(cfg):
         except ValueError:
             ok = False
         # ponytail: no `format` schema, Ollama 0.40.6 returns 501 for these nvfp4 models; we parse and check instead
-        rows.append((name, installed[name][:12], f"{time.time() - t:.1f}s", "json ok" if ok else f"bad: {reply[:40]}"))
+        rows.append((name, installed_[name][:12], f"{time.time() - t:.1f}s", "json ok" if ok else f"bad: {reply[:40]}"))
     return rows
