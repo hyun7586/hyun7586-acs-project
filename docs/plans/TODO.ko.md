@@ -9,7 +9,7 @@ Stock Briefing Agent
 │   ├── CLAUDE.md에 실행/테스트 명령 추가 (규칙은 #5에서 작성 완료)
 │   ├── Python 프로젝트 뼈대: pyproject, src/briefing/, tests/, `briefing run` CLI 진입점
 │   ├── config 파일: 관심 종목, 종목별 섹터 ETF·별칭, 임계값
-│   ├── dingo 연결 확인 + Qwen 정확한 태그 확인 → README stack 표 채우기
+│   ├── Ollama 모델 2개 pull, 정확한 태그 + digest 고정 → stack 표 채우기
 │   └── Telegram 봇 생성 + 메시지 전송 테스트 (토큰은 .env)
 │
 ├── Sprint 1 (11/23 – 12/13)
@@ -37,9 +37,9 @@ Stock Briefing Agent
 ├── Sprint 2 (12/21 – 1/11)
 │   ├── G4 관련성 분류                  (feat/g4-classify)
 │   │   ├── 분류 기준표(rubric) + 종목 프로필 입력 형식
-│   │   ├── Qwen 프롬프트 + JSON 출력 {category, quote, confidence}
+│   │   ├── 프롬프트 + JSON 출력 {category, quote, confidence}
 │   │   ├── 자동 검사: 인용문 존재, 이름 매칭, 두 번 묻기, JSON 형식 → 실패 시 uncertain
-│   │   └── dingo 장애 시 로컬 모델 대체
+│   │   └── 3회 재시도 후 "unclassified" 표시
 │   ├── G5 브리핑 작성·전송             (feat/g5-brief)
 │   │   ├── Markdown 렌더링 (숫자는 코드가 삽입)
 │   │   ├── 숫자 검사 (모델이 쓴 숫자 거부)
@@ -47,7 +47,7 @@ Stock Briefing Agent
 │   ├── G6 품질 측정                    (eval/g6-quality)
 │   │   ├── 수집 뉴스 150–200건 직접 라벨링 (data/eval, 커밋함)
 │   │   ├── 정밀도/재현율, 혼동 행렬, 오류 유형
-│   │   ├── Qwen 3.6 35B vs 작은 로컬 모델 비교
+│   │   ├── qwen3.5:9b vs gemma4:e4b 비교
 │   │   └── (선택) 원인 추정 실험
 │   └── Demo Day (1/11)
 │       ├── README 설치/실행/데모 섹션 완성

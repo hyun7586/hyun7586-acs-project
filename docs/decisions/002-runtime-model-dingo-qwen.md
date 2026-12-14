@@ -1,6 +1,6 @@
 # 002: Runtime model — Qwen 3.6 35B on the course server (dingo)
 
-- **Status:** Accepted
+- **Status:** Replaced by [006](006-runtime-model-local-ollama.md)
 - **Date:** 2026-11-16
 - **Related:** G4, G5, G6, [ADR 001](001-no-cause-claims.md)
 

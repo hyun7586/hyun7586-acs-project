@@ -5,11 +5,11 @@ Korean version: [TODO.ko.md](TODO.ko.md). Each node below is one GitHub issue (#
 ```
 Stock Briefing Agent
 ├── S0. Setup (23 Nov, first Sprint 1 session)
-│   ├── Decide with the user: time window (ADR 005), config format + watchlist, trend thresholds
+│   ├── Decide with the user: config format + watchlist, trend thresholds (time window decided in ADR 005)
 │   ├── Add run/test commands to CLAUDE.md (rules already written, #5)
 │   ├── Python project skeleton: pyproject, src/briefing/, tests/, `briefing run` CLI entry point
 │   ├── Config file: watchlist, sector ETF and aliases per stock, thresholds
-│   ├── Check dingo connection + exact Qwen tag → fill the README stack table
+│   ├── Pull the two Ollama models, pin exact tags + digests → fill the stack tables
 │   └── Create Telegram bot + test sending a message (token in .env)
 │
 ├── Sprint 1 (23 Nov – 13 Dec)
@@ -37,9 +37,9 @@ Stock Briefing Agent
 ├── Sprint 2 (21 Dec – 11 Jan)
 │   ├── G4 Classify relevance          (feat/g4-classify)
 │   │   ├── Rubric + stock profile input format
-│   │   ├── Qwen prompt + JSON output {category, quote, confidence}
+│   │   ├── Prompt + JSON output {category, quote, confidence}
 │   │   ├── Auto checks: quote exists, name match, ask twice, JSON format → "uncertain" on failure
-│   │   └── Local-model fallback when dingo is down
+│   │   └── Retry 3× then mark items "unclassified"
 │   ├── G5 Write and send the brief    (feat/g5-brief)
 │   │   ├── Markdown rendering (numbers inserted by code)
 │   │   ├── Number check (reject numbers written by the model)
@@ -47,7 +47,7 @@ Stock Briefing Agent
 │   ├── G6 Measure quality             (eval/g6-quality)
 │   │   ├── Hand-label 150–200 collected news items (data/eval, committed)
 │   │   ├── Precision / recall, confusion matrix, error types
-│   │   ├── Qwen 3.6 35B vs a small local model
+│   │   ├── qwen3.5:9b vs gemma4:e4b
 │   │   └── (Optional) cause-guessing experiment
 │   └── Demo Day (11 Jan)
 │       ├── Finish README install / run / demo section

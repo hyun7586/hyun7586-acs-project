@@ -1,7 +1,7 @@
 # Handoff for a new agent session
 
 Read this first. Everything you need is in this repo: https://github.com/hyun7586/hyun7586-acs-project
-No local files are needed. Last updated: 2026-12-13.
+No local files are needed. Last updated: 2026-12-14.
 
 ## 1. Course and deadlines
 
@@ -18,7 +18,7 @@ No local files are needed. Last updated: 2026-12-13.
 ## 2. Project
 
 - **Stock Briefing Agent** — a CLI agent that watches the US stock market and tells you how it moved and what issues came with it.
-- Code measures the moves (numbers). The runtime agent (Qwen 3.6 35B on the course server "dingo", 64k context) only classifies and summarizes related issues.
+- Code measures the moves (numbers). The runtime agent (local Ollama model: `qwen3.5:9b`, comparison `gemma4:e4b`; [ADR 006](decisions/006-runtime-model-local-ollama.md)) only classifies and summarizes related issues.
 - **Never:** cause claims ("X caused the move"), buy/sell advice, numbers written by the model. See [ADR 001](decisions/001-no-cause-claims.md).
 - Run mode: one-shot CLI `briefing run`, scheduled daily ([ADR 004](decisions/004-run-mode.md)). Data: free keyless sources only ([ADR 003](decisions/003-free-data-sources.md)).
 - Goals G1–G6: [goals.md](goals.md). The old name "Overnight …" was dropped: in Europe the US market is open in the afternoon.
@@ -28,7 +28,7 @@ No local files are needed. Last updated: 2026-12-13.
 1. [CLAUDE.md](../CLAUDE.md) — rules, common mistakes, change log
 2. [docs/README.md](README.md) — doc index, repo layout, data policy
 3. [goals.md](goals.md), [agentic-stack.md](agentic-stack.md)
-4. [decisions/](decisions/) — ADR 001–004
+4. [decisions/](decisions/) — ADR 001–007
 5. [architecture.md](architecture.md) (draft) and [specs/brief-format.md](specs/brief-format.md) (golden sample)
 6. [plans/TODO.en.md](plans/TODO.en.md) and the [issues](https://github.com/hyun7586/hyun7586-acs-project/issues)
 7. [CONTRIBUTING.md](CONTRIBUTING.md) — branches, commits, PRs, session logs
@@ -38,13 +38,13 @@ No local files are needed. Last updated: 2026-12-13.
 - **No code yet.** Docs, settings, CI and issues only. S0 (#6) not started.
 - Merged PRs: #1–#5, #18. No open PRs.
 - Open issues: Sprint 1 — #6 S0 · #7 G1 · #8 G2 · #9 G3 · #10 daily data collection · #11 interim report (no LLM) · #12 checkpoint. Sprint 2 — #13 G4 · #14 G5 · #15 G6 · #16 Demo Day · #17 ERK report.
-- **Not decided yet — decide with the user first (S0):** time window for "related issues" (ADR 005), config format + watchlist, trend-label thresholds. Also unknown: exact Qwen tag, Python version (TBD cells in the stack tables).
+- **Not decided yet — decide with the user first (S0):** time window for "related issues" Time window, schedule, issue ID and model are decided ([ADR 005–007](decisions/)). Still open: config format + watchlist, trend-label thresholds, exact model tags, Python version.
 - **Checkpoint is tomorrow and there is no working output.** Agree with the user what the slide shows (honest status: design, docs, issues done; implementation starting) before doing anything else.
 
 ## 5. What a remote (cloud) session can and cannot do
 
 - **Can:** read and edit the repo, write code and tests with fixtures, open PRs, manage issues.
-- **Cannot:** reach dingo, use the user's `.env`, run the daily scheduled collection, send real Telegram messages. These need the user's own machine; leave a clear note in the PR instead.
+- **Cannot:** run Ollama models, use the user's `.env`, run the daily scheduled collection, send real Telegram messages. These need the user's own machine; leave a clear note in the PR instead.
 
 ## 6. Working rules (set by the user)
 

@@ -38,7 +38,7 @@ Numbered, checkable goals. Details, "done when" checks and status: [docs/goals.m
 3. **G3 Gather issues**: news, filings, rating changes, earnings in the time window, deduplicated
 4. **G4 Classify relevance**: the agent tags each news item direct / sector / macro / unrelated, with a quote
 5. **G5 Write and send the brief**: Markdown note + Telegram message, numbers from code only
-6. **G6 Measure quality**: hand-labelled evaluation, Qwen 3.6 35B vs. a small local model
+6. **G6 Measure quality**: hand-labelled evaluation, `qwen3.5:9b` vs. `gemma4:e4b` (local)
 
 ---
 
@@ -49,7 +49,7 @@ Every tool and pinned model tag. Roles, how I work with the agents and the chang
 | Tool | Pinned version / tag |
 | --- | --- |
 | Claude Code (build) | 2.1.311 · `claude-opus-5-5`, `claude-sonnet-5-5` |
-| Qwen 3.6 35B on dingo (runtime) | TBD |
+| `qwen3.5:9b` via Ollama (runtime, main) | TBD: exact tag at pull |
 | Local comparison model (Ollama) | TBD |
 | yfinance, RSS, SEC EDGAR (data) | TBD |
 | Telegram Bot API (delivery) | — |

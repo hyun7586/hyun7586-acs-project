@@ -5,15 +5,15 @@ Every tool and model is declared with its version. The stack may change; every c
 | Role | Tool | Pinned version / tag | What it does |
 | --- | --- | --- | --- |
 | Build agent | Claude Code | 2.1.311, models `claude-opus-5-5`, `claude-sonnet-5-5` | Writes and tests the code under my direction |
-| Runtime agent | Qwen 3.6 35B on the course server (dingo) | TBD: exact tag | Classifies and summarizes issues (G4, G5) |
-| Comparison model | Small local model via Ollama | TBD | Baseline for G6 |
+| Runtime agent | `qwen3.5:9b` via Ollama (MacBook M5, 16 GB) | TBD: exact tag + digest at pull | Classifies and summarizes issues (G4, G5) |
+| Comparison model | `gemma4:e4b` via Ollama | TBD: exact tag + digest at pull | Small-model baseline for G6 |
 | Data | yfinance, Yahoo/Nasdaq/Google News RSS, SEC EDGAR | TBD | Prices, news, ratings, earnings, filings (no API keys) |
 | Delivery | Telegram Bot API | — | Sends the morning brief |
 | Language | Python | TBD | — |
 
 ### How I work with the agents
 
-*   Claude Code builds the tools. Qwen calls them at runtime.
+*   Claude Code builds the tools. The local model calls them at runtime.
 *   One goal per fresh session. Plans and progress live in files (`docs/`), not in the chat.
 *   Each goal ends with a check script that must pass before the commit.
 *   Commits made with AI help carry a `Co-Authored-By` line, so the commit history is the AI-use log.
@@ -23,3 +23,4 @@ Every tool and model is declared with its version. The stack may change; every c
 | Date | Change | Reason |
 | --- | --- | --- |
 | 2026-11-16 | Initial stack (pitch) | — |
+| 2026-12-14 | Runtime model: dingo Qwen 3.6 35B → local `qwen3.5:9b` + `gemma4:e4b` | Own choice, no shared GPU slots; 64k was a dingo setting ([ADR 006](decisions/006-runtime-model-local-ollama.md)) |
