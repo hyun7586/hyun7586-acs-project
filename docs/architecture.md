@@ -4,7 +4,7 @@
 
 ## Flow
 
-One run of `briefing run` ([ADR 004](decisions/004-run-mode.md)): a one-shot pipeline, no server.
+Two commands: `briefing collect` (no LLM, after the US close) and `briefing run` (builds the brief). One run of `briefing run` ([ADR 004](decisions/004-run-mode.md)): a one-shot pipeline, no server.
 
 ```mermaid
 flowchart LR
@@ -13,7 +13,7 @@ flowchart LR
         P[prices<br/>G1 measure] --> M[market<br/>G2 split]
         I[issues<br/>G3 gather + dedupe]
     end
-    subgraph agent["Runtime agent (Qwen on dingo)"]
+    subgraph agent["Runtime agent (local Ollama model)"]
         C[classify<br/>G4 tag + quote]
     end
     I --> C
@@ -27,7 +27,7 @@ flowchart LR
 ```
 
 - Numbers flow only through code (G1 → G2 → render). The agent's output never carries numbers ([ADR 001](decisions/001-no-cause-claims.md)).
-- The agent sees one stock and ≤10 pre-filtered items per call ([ADR 002](decisions/002-runtime-model-dingo-qwen.md)).
+- The agent sees one stock and ≤10 pre-filtered items per call ([ADR 006](decisions/006-runtime-model-local-ollama.md)).
 - Until G4 exists, `render` uses the unclassified issue list (interim report, #11).
 
 ## `src/` layout (planned)
@@ -64,6 +64,6 @@ Field names are a starting point for the specs (`docs/specs/g1-…` etc.), not a
 
 ## Open decisions (to discuss in S0)
 
-- Time window for "related issues" (ADR 005)
+- Time window: decided in [ADR 005](decisions/005-run-schedule-and-time-window.md)
 - Config format and watchlist
 - Trend-label thresholds

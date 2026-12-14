@@ -1,7 +1,7 @@
 # Stock Briefing Agent
 
 A CLI agent that watches the US stock market and tells you how it moved and what issues came with it.
-Code measures the moves; the runtime agent (Qwen on dingo) classifies and summarizes related issues.
+Code measures the moves; the runtime agent (local Ollama model) classifies and summarizes related issues.
 Goals G1–G6: [docs/goals.md](docs/goals.md). Stack: [docs/agentic-stack.md](docs/agentic-stack.md). Plan: [docs/plans/](docs/plans/).
 
 ## Rules (always)
@@ -11,9 +11,11 @@ Goals G1–G6: [docs/goals.md](docs/goals.md). Stack: [docs/agentic-stack.md](do
 | Numbers | Every number in a brief is computed and inserted by code. The model never writes numbers | [ADR 001](docs/decisions/001-no-cause-claims.md) |
 | Claims | The agent reports issues in the same time window and how they relate. It never says "X caused the move" | [ADR 001](docs/decisions/001-no-cause-claims.md) |
 | Advice | No buy/sell advice, no trading, no price targets | Scope |
-| Runtime model | Qwen 3.6 35B on dingo, 64k context, one request at a time. One stock per call, ≤10 news items per call | [ADR 002](docs/decisions/002-runtime-model-dingo-qwen.md) |
+| Runtime model | Local Ollama: `qwen3.5:9b` (main), `gemma4:e4b` (G6 comparison). `num_ctx` 8192 set explicitly. One stock per call, ≤10 news items per call | [ADR 006](docs/decisions/006-runtime-model-local-ollama.md) |
+| Schedule | `collect` right after the US close (ET 16:00); window = previous close → this close, shown in ET, stored in UTC | [ADR 005](docs/decisions/005-run-schedule-and-time-window.md) |
+| Issue ID | Hash of the normalized URL; first received version kept; one record per (ticker, ID). Never change the rule | [ADR 007](docs/decisions/007-issue-id-and-data-handling.md) |
 | Data | Keyless free sources only (yfinance, RSS, SEC EDGAR). Title + summary only, no article-body crawling | [ADR 003](docs/decisions/003-free-data-sources.md) |
-| Secrets | Never commit `models.json`, `.env`, the dingo key or the Telegram token. Never print them | Course rule |
+| Secrets | Never commit `models.json`, `.env`, any dingo key or the Telegram token. Never print them | Course rule |
 | Data in git | Raw collected data (`data/raw/`) is never committed. Hand-labelled eval data (`data/eval/`) is | Repo policy |
 | Tests | Tests never call the network. They use small committed fixtures in `tests/fixtures/` (a few days, trimmed, no secrets) — the only exception to the raw-data rule | yfinance is unofficial and flaky |
 | Config | Secrets come from `.env` (see `.env.example`). Tickers, aliases, sector ETFs and thresholds come from the config file | No secrets or values in code |
@@ -26,7 +28,7 @@ Goals G1–G6: [docs/goals.md](docs/goals.md). Stack: [docs/agentic-stack.md](do
 - ❌ Write "because", "due to", "driven by", "caused" about a move in agent output or prompts
 - ❌ Hard-code tickers, aliases, sector ETFs or thresholds in code — they live in the config file
 - ❌ Hide items that fail the checks — mark them "uncertain" and show them with their link
-- ❌ Send more than one stock, or a whole news feed, in one dingo call
+- ❌ Send more than one stock, or a whole news feed, in one model call
 - ❌ Add a paid or key-based data source without a new ADR
 - ❌ Commit without the `Co-Authored-By` trailer when an agent wrote the change
 - ❌ Write or run session logs before the user says logging has started
@@ -58,3 +60,4 @@ Code is the source of truth for behaviour. If a doc disagrees with the code, fix
 | 2026-11-21 | Rules, common mistakes, doc map; ADR 001–004 added | CLAUDE.md, docs/ | Adopt rule table + change log + ADRs from reference repos |
 | 2026-11-21 | Goals and stack links point to docs/goals.md, docs/agentic-stack.md; ADR 004 accepted | CLAUDE.md | README split into docs |
 | 2026-11-23 | Test-fixture exception, config/secrets rule, Commands section, architecture + brief-format links | CLAUDE.md | Dev setup before S0 |
+| 2026-12-14 | Runtime model → local Ollama; schedule, issue ID rows | CLAUDE.md | ADR 005–007 |
