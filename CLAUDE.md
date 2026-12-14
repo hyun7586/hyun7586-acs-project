@@ -52,7 +52,15 @@ The user approves every design and plan a skill produces; ask before commit, pus
 
 ## Commands
 
-To be added with the project skeleton (S0, #6): install, run, test.
+```bash
+uv venv -p 3.12 && uv pip install --python .venv/bin/python -e ".[dev]"   # install (unset VIRTUAL_ENV first)
+.venv/bin/pytest -q                                   # tests, no network
+.venv/bin/briefing collect --date 2026-12-11          # raw snapshot -> data/raw/
+.venv/bin/briefing run --date 2026-12-11 [--send]     # brief -> briefs/, --send to Telegram
+.venv/bin/briefing check                              # local models: installed, digest, one tiny call
+```
+
+`config.yaml` `data_source: fixture` uses `tests/fixtures/sample.json` (made-up data) until G1/G3 add live sources.
 
 ## Where things live
 
@@ -79,3 +87,4 @@ Code is the source of truth for behaviour. If a doc disagrees with the code, fix
 | 2026-11-23 | Test-fixture exception, config/secrets rule, Commands section, architecture + brief-format links | CLAUDE.md | Dev setup before S0 |
 | 2026-12-14 | Runtime model → local Ollama; schedule, issue ID rows | CLAUDE.md | ADR 005–007 |
 | 2026-12-14 | Skills (superpowers) section | CLAUDE.md | Rules for which skills to use and which to skip |
+| 2026-12-14 | Commands filled (S0 skeleton) | CLAUDE.md | #6 |

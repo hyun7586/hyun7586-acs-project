@@ -1,0 +1,139 @@
+{
+ "_note": "Made-up sample data for tests and the S0 skeleton. Not real market data.",
+ "prices": {
+  "SPY": {
+   "prev_close": 600,
+   "open": 598.8,
+   "close": 592.8,
+   "volume": 1100000.0,
+   "avg_volume_20": 1000000
+  },
+  "QQQ": {
+   "prev_close": 520,
+   "open": 518.5,
+   "close": 510.6,
+   "volume": 1200000.0,
+   "avg_volume_20": 1000000
+  },
+  "SMH": {
+   "prev_close": 280,
+   "open": 278,
+   "close": 272.0,
+   "volume": 1400000.0,
+   "avg_volume_20": 1000000
+  },
+  "XLK": {
+   "prev_close": 240,
+   "open": 239.2,
+   "close": 236.4,
+   "volume": 1000000.0,
+   "avg_volume_20": 1000000
+  },
+  "XLP": {
+   "prev_close": 80,
+   "open": 80.1,
+   "close": 80.2,
+   "volume": 900000.0,
+   "avg_volume_20": 1000000
+  },
+  "XLF": {
+   "prev_close": 50,
+   "open": 49.8,
+   "close": 49.6,
+   "volume": 1000000.0,
+   "avg_volume_20": 1000000
+  },
+  "XLE": {
+   "prev_close": 90,
+   "open": 90.5,
+   "close": 91.4,
+   "volume": 1300000.0,
+   "avg_volume_20": 1000000
+  },
+  "NVDA": {
+   "prev_close": 180,
+   "open": 177.3,
+   "close": 172.6,
+   "volume": 1800000.0,
+   "avg_volume_20": 1000000
+  },
+  "AAPL": {
+   "prev_close": 250,
+   "open": 249.0,
+   "close": 246.5,
+   "volume": 1100000.0,
+   "avg_volume_20": 1000000
+  },
+  "KO": {
+   "prev_close": 70,
+   "open": 70.1,
+   "close": 70.3,
+   "volume": 900000.0,
+   "avg_volume_20": 1000000
+  },
+  "JPM": {
+   "prev_close": 240,
+   "open": 239.0,
+   "close": 238.8,
+   "volume": 1000000.0,
+   "avg_volume_20": 1000000
+  },
+  "XOM": {
+   "prev_close": 115,
+   "open": 115.6,
+   "close": 116.9,
+   "volume": 1200000.0,
+   "avg_volume_20": 1000000
+  }
+ },
+ "issues": [
+  {
+   "ticker": "NVDA",
+   "source": "SEC",
+   "kind": "filing",
+   "title": "[sample] Company files an 8-K on a supply agreement",
+   "url": "https://example.com/nvda/1?utm_source=feed",
+   "published_at": "2026-12-11T14:05:00Z"
+  },
+  {
+   "ticker": "NVDA",
+   "source": "Yahoo",
+   "kind": "rating",
+   "title": "[sample] One analyst lowers the rating to Hold",
+   "url": "https://example.com/nvda/2?utm_source=feed",
+   "published_at": "2026-12-11T12:30:00Z"
+  },
+  {
+   "ticker": "NVDA",
+   "source": "Nasdaq",
+   "kind": "news",
+   "title": "[sample] A major foundry reports lower monthly sales",
+   "url": "https://example.com/nvda/3?utm_source=feed",
+   "published_at": "2026-12-11T09:10:00Z"
+  },
+  {
+   "ticker": "AAPL",
+   "source": "Yahoo",
+   "kind": "news",
+   "title": "[sample] Company schedules its next product event",
+   "url": "https://example.com/aapl/1?utm_source=feed",
+   "published_at": "2026-12-11T15:00:00Z"
+  },
+  {
+   "ticker": "XOM",
+   "source": "Google News",
+   "kind": "news",
+   "title": "[sample] Oil prices rise after an inventory report",
+   "url": "https://example.com/xom/1?utm_source=feed",
+   "published_at": "2026-12-11T16:20:00Z"
+  },
+  {
+   "ticker": "JPM",
+   "source": "Yahoo",
+   "kind": "earnings",
+   "title": "[sample] Bank confirms its quarterly earnings date",
+   "url": "https://example.com/jpm/1?utm_source=feed",
+   "published_at": "2026-12-11T13:00:00Z"
+  }
+ ]
+}

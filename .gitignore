@@ -20,3 +20,4 @@ __pycache__/
 
 # Generated briefs (derived from raw data)
 briefs/
+*.egg-info/
