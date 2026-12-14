@@ -49,7 +49,7 @@ Every tool and pinned model tag. Roles, how I work with the agents and the chang
 | Tool | Pinned version / tag |
 | --- | --- |
 | Claude Code (build) | 2.1.311 · `claude-opus-5-5`, `claude-sonnet-5-5` |
-| `qwen3.5:9b` via Ollama (runtime, main) | TBD: exact tag at pull |
+| `qwen3.5:9b` via Ollama (runtime, main) | `qwen3.5:9b` (ID `d63f830f28d5`) |
 | Local comparison model (Ollama) | TBD |
 | yfinance, RSS, SEC EDGAR (data) | TBD |
 | Telegram Bot API (delivery) | — |

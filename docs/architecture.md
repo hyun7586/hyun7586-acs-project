@@ -1,6 +1,6 @@
 # Architecture
 
-**Status: Draft.** Final layout is fixed in S0 (#6). Change this doc in the same PR when the code changes.
+**Status: Draft.** Skeleton exists since S0 (#6); every stage is a stub until its goal replaces it. Change this doc in the same PR when the code changes.
 
 ## Flow
 
@@ -34,7 +34,7 @@ flowchart LR
 
 ```
 src/briefing/
-  cli.py        `briefing run` entry point
+  cli.py        `briefing collect | run | check`
   config.py     load config file + .env
   prices.py     G1: fetch prices, metrics, trend labels
   market.py     G2: market / sector / stock-specific split
@@ -42,7 +42,9 @@ src/briefing/
   classify.py   G4: prompt, LLM call, checks, "uncertain"
   render.py     G5: Markdown brief + short Telegram text
   deliver.py    G5: send to Telegram
-  store.py      raw snapshots (data/raw) and run logs
+  store.py      raw snapshots (data/raw), brief files
+  models.py     dataclasses passed between stages
+  llm.py        local model access (S0: health check; G4: client)
 tests/
   fixtures/     small committed sample data (no network in tests)
 ```
