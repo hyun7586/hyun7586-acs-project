@@ -43,3 +43,49 @@ def test_telegram_flag_never_leaks_token(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "env", lambda name: "SECRET-123")
     s = tui.status(cfg, NOW)
     assert s["telegram"] is True and "SECRET-123" not in str(s)
+
+
+def test_run_board_follows_events_and_records_failure():
+    board = tui.RunBoard(["measure", "classify:NVDA"])
+    assert board.rows["measure"][0] == "pending" and board.failed is None
+    board.on("measure", "start")
+    assert board.rows["measure"][0] == "running"
+    board.on("measure", "done", "ok")
+    assert board.rows["measure"] == ("done", "ok")
+    board.on("classify:NVDA", "fail", "model down")
+    assert board.rows["classify:NVDA"][0] == "fail" and "model down" in board.failed
+
+
+def test_no_args_without_tty_prints_help(tmp_path, monkeypatch, capsys):
+    from briefing import cli
+    monkeypatch.setattr("sys.stdout.isatty", lambda: False)
+    cli.main(["--config", setup(tmp_path)])
+    assert "collect" in capsys.readouterr().out
+
+
+def _console():
+    import io
+    from rich.console import Console
+    return Console(file=io.StringIO(), width=100)
+
+
+def test_run_before_collect_is_a_friendly_message(tmp_path):
+    cfg = _cfg(tmp_path)
+    msg = tui.run_menu_action(cfg, "run", _console())
+    assert "Collect data now" in msg
+
+
+def test_collect_then_run_then_view(tmp_path):
+    cfg = _cfg(tmp_path)
+    c = _console()
+    assert "6 new issues" in tui.run_menu_action(cfg, "collect", c)
+    assert "brief" in tui.run_menu_action(cfg, "run", c).lower()
+    tui.run_menu_action(cfg, "view", c)
+    assert "Stock Briefing" in c.file.getvalue()
+
+
+def test_view_with_no_brief_and_failed_stage(tmp_path, monkeypatch):
+    cfg = _cfg(tmp_path)
+    assert "No brief" in tui.run_menu_action(cfg, "view", _console())
+    cfg["data_source"] = "live"  # prices.fetch raises NotImplementedError
+    assert "failed" in tui.run_menu_action(cfg, "collect", _console()).lower()

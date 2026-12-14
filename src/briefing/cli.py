@@ -1,25 +1,27 @@
 """`briefing collect | run | check` (ADR 004, 005)."""
 import argparse
-from datetime import datetime
-from zoneinfo import ZoneInfo
+import sys
 
 from . import config, llm, pipeline, store
-
-
-def today_et():
-    return datetime.now(ZoneInfo("America/New_York")).date().isoformat()
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="briefing")
     ap.add_argument("--config", default="config.yaml")
-    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub = ap.add_subparsers(dest="cmd")
     for name in ("collect", "run"):
         p = sub.add_parser(name)
-        p.add_argument("--date", default=today_et(), help="trading day, YYYY-MM-DD (ET)")
+        p.add_argument("--date", default=pipeline.today_et(), help="trading day, YYYY-MM-DD (ET)")
     sub.choices["run"].add_argument("--send", action="store_true", help="send the short brief to Telegram")
     sub.add_parser("check", help="local models installed? digest + one tiny call")
     a = ap.parse_args(argv)
+    if a.cmd is None:  # no arguments: the main screen in a terminal, the help otherwise (pipes, schedulers)
+        if sys.stdout.isatty() and sys.stdin.isatty():
+            from . import tui
+            tui.main_screen(config.load(a.config))
+        else:
+            ap.print_help()
+        return
     cfg = config.load(a.config)
 
     if a.cmd == "collect":

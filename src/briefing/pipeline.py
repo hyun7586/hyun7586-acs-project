@@ -4,12 +4,18 @@
 classify:<TICKER> | render, status is start | done | fail. Default: no-op.
 """
 from contextlib import contextmanager
+from datetime import datetime
 from pathlib import Path
 from typing import Callable
+from zoneinfo import ZoneInfo
 
 from . import classify, deliver, issues, market, prices, render, store
 
 Event = Callable[[str, str, str], None]
+
+
+def today_et():
+    return datetime.now(ZoneInfo("America/New_York")).date().isoformat()
 
 
 def noop(stage, status, detail=""):
