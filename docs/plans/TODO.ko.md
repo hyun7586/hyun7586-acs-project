@@ -55,6 +55,7 @@ Stock Briefing Agent
 │       └── ERK 보고서 (AI 사용 선언 포함, 세션 로그 근거)
 │
 └── 계속할 것
-    ├── 세션마다 세션 로그 + PR
+    ├── 세션마다 세션 로그 + PR (`log/` 브랜치, CONTRIBUTING 참고)
+    ├── 프롬프트 리뷰 스킬 (개인 ~/.claude/skills): Sprint 2 중반, 로그 5개 안팎 쌓이면 제작. 그때 에이전트가 리마인드
     └── README Progress / Goals 상태 업데이트
 ```

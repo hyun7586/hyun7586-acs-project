@@ -31,7 +31,7 @@ Goals G1–G6: [docs/goals.md](docs/goals.md). Stack: [docs/agentic-stack.md](do
 - ❌ Send more than one stock, or a whole news feed, in one model call
 - ❌ Add a paid or key-based data source without a new ADR
 - ❌ Commit without the `Co-Authored-By` trailer when an agent wrote the change
-- ❌ Write or run session logs before the user says logging has started
+- ❌ Skip the session log: logging started 2026-12-14; write one per session in its own `log/` PR ([CONTRIBUTING](docs/CONTRIBUTING.md))
 
 ## Skills (superpowers)
 
@@ -90,3 +90,4 @@ Code is the source of truth for behaviour. If a doc disagrees with the code, fix
 | 2026-12-14 | Skills (superpowers) section | CLAUDE.md | Rules for which skills to use and which to skip |
 | 2026-12-14 | Commands filled (S0 skeleton) | CLAUDE.md | #6 |
 | 2026-12-14 | Commands: `./briefing` main screen | CLAUDE.md | #23 |
+| 2026-12-14 | Session logs started; `log/` PR naming | CLAUDE.md, CONTRIBUTING | User started logging |

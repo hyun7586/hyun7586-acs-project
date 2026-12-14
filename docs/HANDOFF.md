@@ -54,7 +54,7 @@ No local files are needed. Last updated: 2026-12-14.
 - PR: use the template, `Closes #N`, "AI use" section in English (my requests, what the agent did). Merge commit, never squash. End with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
 
 **Session logs**
-- **Do not write session logs until the user says to start.** Until then the PR says "Session log: none (session logs start with development)".
+- **Session logs started 2026-12-14.** One file per session in its own PR (`log/YYYY-MM-DD-<topic>`, title `docs(session): <topic> (YYYY-MM-DD)`), with the "Prompt I would write differently" section. See [CONTRIBUTING](CONTRIBUTING.md).
 - After that: `docs/sessions/YYYY-MM-DD-<topic>.md`, user requests translated into English, agent misses recorded honestly.
 
 **Repo content**

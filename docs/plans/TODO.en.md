@@ -55,6 +55,7 @@ Stock Briefing Agent
 │       └── ERK report (incl. AI-use declaration, based on session logs)
 │
 └── Ongoing
-    ├── Session log + PR for every session
+    ├── Session log + PR for every session (`log/` branch, see CONTRIBUTING)
+    ├── Prompt-review skill (personal, ~/.claude/skills): build mid Sprint 2 once ~5 logs exist; the agent reminds the user then
     └── Update README Progress / Goals status
 ```
