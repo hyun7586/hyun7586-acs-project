@@ -3,7 +3,7 @@ name = "stock-briefing-agent"
 version = "0.1.0"
 description = "CLI agent: how US stocks moved and which issues came with it"
 requires-python = ">=3.12"
-dependencies = ["pyyaml>=6"]
+dependencies = ["pyyaml>=6", "rich>=13", "questionary>=2"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
