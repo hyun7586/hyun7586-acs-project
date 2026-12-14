@@ -1,0 +1,21 @@
+# Values only, no secrets (secrets: .env). See docs/specs/s0-skeleton.md
+data_source: fixture        # "live" comes with G1/G3
+fixture: tests/fixtures/sample.json
+paths: {raw: data/raw, briefs: briefs}
+market_etfs: [SPY, QQQ]
+watchlist:
+  - {ticker: NVDA, sector_etf: SMH, aliases: [Nvidia]}
+  - {ticker: AAPL, sector_etf: XLK, aliases: [Apple]}
+  - {ticker: KO,   sector_etf: XLP, aliases: [Coca-Cola]}
+  - {ticker: JPM,  sector_etf: XLF, aliases: [JPMorgan]}
+  - {ticker: XOM,  sector_etf: XLE, aliases: [Exxon]}
+trend: {ma_days: 20, flat_sd: 1.0}   # placeholder, set in G1 with real data
+model:
+  host: http://localhost:11434
+  main: qwen3.5:9b
+  compare: gemma4:e4b
+  num_ctx: 8192
+  temperature: 0
+  seed: 42
+  retries: 3
+  timeout_s: 120
