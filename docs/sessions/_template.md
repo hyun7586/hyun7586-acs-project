@@ -12,6 +12,9 @@
 ## What it missed / got wrong
 - None
 
+## Prompt I would write differently
+- None (for each unclear or costly prompt: what I wrote -> a better wording, and why)
+
 ## My corrections
 -
 

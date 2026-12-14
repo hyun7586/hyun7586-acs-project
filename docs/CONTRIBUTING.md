@@ -35,7 +35,14 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ## Session logs
 
 - One file per agent session: `docs/sessions/YYYY-MM-DD-<topic>.md`, from `docs/sessions/_template.md`.
-- The log is committed in the same PR as the work.
+- The log goes in its **own PR**, opened after the session's work PRs, because one session often spans several of them. Work PRs link to the log in their "Session log" line once it exists.
+- Naming for a session-log PR:
+  - Branch: `log/YYYY-MM-DD-<topic>`, e.g. `log/2026-12-14-s0-and-main-screen`
+  - Commit: `docs(session): add log for <topic>`
+  - PR title: `docs(session): <topic> (YYYY-MM-DD)`
+  - It changes only `docs/sessions/` (plus a link fix elsewhere if needed); `Refs #` the issues the session touched, never `Closes`.
+  - A session that runs past midnight uses the date it started.
 - Written in English. My prompts may be in Korean; the log records them translated into English, keeping the meaning.
 - Records: my requests, what the agent did, what it missed or got wrong, my corrections, the result.
 - "What it missed" is never left blank: write "None" if nothing was missed.
+- "Prompt I would write differently" lists my own unclear or costly prompts with a better wording. It is the raw material for the later prompt-review skill and the ERK report. It is evidence-based: a prompt goes in only when it caused a wrong turn, a re-ask or rework.

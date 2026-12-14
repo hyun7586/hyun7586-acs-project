@@ -20,7 +20,7 @@ Read in this order: project [README](../README.md) → [CLAUDE.md](../CLAUDE.md)
 | [decisions/007](decisions/007-issue-id-and-data-handling.md) | Issue ID, merging, eval split | Accepted | 2026-12-14 |
 | [plans/TODO.en.md](plans/TODO.en.md) | Implementation TODO tree ([KO](plans/TODO.ko.md)) | Active | 2026-11-21 |
 | [evals/](evals/) | Prompt and model evaluation results | Empty | — |
-| [sessions/](sessions/) | Agent session logs | Paused until development starts | 2026-11-20 |
+| [sessions/](sessions/) | Agent session logs | Active (started 2026-12-14) | 2026-12-14 |
 
 ## Repository layout
 
